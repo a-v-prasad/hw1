@@ -94,7 +94,7 @@
 .headers off
 
 -- Drop existing tables, so you'll start fresh each time this script is run.
--- TODO!
+-- TODO! - completed
 
 DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS movies;
@@ -103,7 +103,7 @@ DROP TABLE IF EXISTS studios;
 DROP TABLE IF EXISTS agents;
 
 -- Create new tables, according to your domain model
--- TODO!
+-- TODO! - completed
 
 
 
