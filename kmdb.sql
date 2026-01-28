@@ -105,8 +105,6 @@ DROP TABLE IF EXISTS agents;
 -- Create new tables, according to your domain model
 -- TODO! - completed
 
-
-
 -- Create studios table
 CREATE TABLE studios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -152,7 +150,242 @@ CREATE TABLE roles (
    
 -- Insert data into your database that reflects the sample data shown above
 -- Use hard-coded foreign key IDs when necessary
--- TODO!
+-- TODO! - completed
+
+-- Insert into studios
+INSERT INTO studios (
+  name
+)
+VALUES (
+  'Warner Bros.'
+);
+
+-- Insert into agents
+INSERT INTO agents (
+  first_name,
+  last_name
+)
+VALUES (
+  'Agent',
+  'Smith'
+);
+
+-- Insert into actors
+INSERT INTO actors (
+  first_name,
+  last_name,
+  agent_id
+)
+VALUES
+  ('Christian', 'Bale', 1),
+  ('Michael', 'Caine', 1),
+  ('Liam', 'Neeson', 1),
+  ('Katie', 'Holmes', 1),
+  ('Gary', 'Oldman', 1),
+  ('Heath', 'Ledger', 1),
+  ('Aaron', 'Eckhart', 1),
+  ('Maggie', 'Gyllenhaal', 1),
+  ('Tom', 'Hardy', 1),
+  ('Joseph', 'Gordon-Levitt', 1),
+  ('Anne', 'Hathaway', 1);
+
+-- Insert into movies
+INSERT INTO movies (
+  title,
+  year_released,
+  mpaa_rating,
+  studio_id
+)
+VALUES
+  ('Batman Begins', 2005, 'PG-13', 1),
+  ('The Dark Knight', 2008, 'PG-13', 1),
+  ('The Dark Knight Rises', 2012, 'PG-13', 1);
+
+
+-- Insert into roles
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    1,
+    1,
+    'Bruce Wayne'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    1,
+    2,
+    'Alfred'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    1,
+    3,
+    'Ra''s Al Ghul'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    1,
+    4,
+    'Rachel Dawes'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    1,
+    5,
+    'Commissioner Gordon'
+);
+
+-- Movie 2: The Dark Knight
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    2,
+    1,
+    'Bruce Wayne'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    2,
+    6,
+    'Joker'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    2,
+    7,
+    'Harvey Dent'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    2,
+    2,
+    'Alfred'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    2,
+    8,
+    'Rachel Dawes'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    2,
+    5,
+    'Commissioner Gordon'
+);
+
+-- Movie 3: The Dark Knight Rises
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    3,
+    1,
+    'Bruce Wayne'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    3,
+    9,
+    'Bane'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    3,
+    5,
+    'Commissioner Gordon'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    3,
+    10,
+    'John Blake'
+);
+
+INSERT INTO roles (
+    movie_id,
+    actor_id,
+    character
+)
+VALUES (
+    3,
+    11,
+    'Selina Kyle'
+);
+
+
+
 
 -- Prints a header for the movies output
 .print "Movies"
@@ -161,6 +394,13 @@ CREATE TABLE roles (
 
 -- ***TODO!***
 -- The SQL statement for the movies output goes here.
+SELECT
+    movies.title,
+    movies.year_released,
+    movies.mpaa_rating,
+    studios.name
+FROM movies
+JOIN studios ON movies.studio_id = studios.id;
 
 -- Example output:
 -- Movies
@@ -175,8 +415,18 @@ CREATE TABLE roles (
 .print "========"
 .print ""
 
--- ***TODO!***
+-- ***TODO!*** - completed
 -- The SQL statement for the cast output goes here.
+SELECT
+    movies.title,
+    actors.first_name,
+    actors.last_name,
+    roles.character
+FROM roles
+JOIN movies
+    ON roles.movie_id = movies.id
+JOIN actors
+    ON roles.actor_id = actors.id;
 
 -- Example output:
 -- Top Cast
@@ -203,8 +453,14 @@ CREATE TABLE roles (
 .print "===================="
 .print ""
 
--- ***TODO!***
+-- ***TODO!*** - completed
 -- The SQL statement for the represented actor(s) output goes here.
+
+SELECT
+    first_name,
+    last_name
+FROM actors
+WHERE agent_id = 1;
 
 -- Example output:
 -- Represented by agent
