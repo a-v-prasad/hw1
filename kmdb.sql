@@ -166,7 +166,15 @@ INSERT INTO agents (
   last_name
 )
 VALUES (
-  'Agent',
+  'Sam',
+  'Smith'
+);
+INSERT INTO agents (
+  first_name,
+  last_name
+)
+VALUES (
+  'John',
   'Smith'
 );
 
@@ -385,6 +393,12 @@ VALUES (
 );
 
 
+--Part 4: Assign an agent as the representative of a single actor [Michael Caine]
+
+UPDATE actors
+SET agent_id = 2
+WHERE first_name = 'Michael' AND last_name = 'Caine';
+
 
 
 -- Prints a header for the movies output
@@ -453,14 +467,20 @@ JOIN actors
 .print "===================="
 .print ""
 
--- ***TODO!*** - completed
+-- ***TODO!*** -completed
 -- The SQL statement for the represented actor(s) output goes here.
 
+
 SELECT
-    first_name,
-    last_name
+  actors.first_name,
+  actors.last_name
 FROM actors
-WHERE agent_id = 1;
+JOIN agents
+  ON actors.agent_id = agents.id
+WHERE agents.first_name = 'John'
+  AND agents.last_name = 'Smith';
+
+
 
 -- Example output:
 -- Represented by agent
